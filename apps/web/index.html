@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚨</text></svg>" />
+  <title>3D Onchain Intel: Bundle Hunter</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="graph"></div>
+  <div id="top">
+    <b>◈ BUNDLE HUNTER</b>
+    <span class="pill">Block <b id="height">0</b></span>
+    <span class="pill">Wallets <b id="wallets">0</b></span>
+    <span class="pill">Txs <b id="txs">0</b></span>
+    <span class="pill catch">Caught <b id="caught">0/0</b></span>
+    <span class="pill">False alarms <b id="fp">0</b></span>
+    <span class="ctl"><button id="pause">⏸</button><button data-s="1" class="on">1×</button><button data-s="3">3×</button><button data-s="8">8×</button><button id="reseed">New seed</button></span>
+  </div>
+  <div id="alerts"><h3>🚨 Live alerts</h3><div id="alertList"><div id="watching" class="dim">Watching the mempool…</div></div></div>
+  <div id="legend">
+    <div><i style="background:#ffd54f"></i>Token</div>
+    <div><i style="background:#7c4dff"></i>Exchange hub</div>
+    <div><i style="background:#4dd0e1"></i>Wallet</div>
+    <div><i style="background:#ff1744"></i>Bundle funder / wallets</div>
+    <div class="dim">Drag to orbit · click a node · click an alert to fly there</div>
+  </div>
+  <div id="info" class="hidden"></div>
+  <div id="flash"></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

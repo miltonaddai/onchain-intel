@@ -1,0 +1,25 @@
+{
+  "name": "onchain-intel",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,magenta \"yarn workspace @onchain-intel/server dev\" \"yarn workspace @onchain-intel/web dev\"",
+    "start": "yarn workspace @onchain-intel/server start",
+    "build": "yarn workspace @onchain-intel/web build",
+    "typecheck": "yarn workspace @onchain-intel/shared typecheck && yarn workspace @onchain-intel/server typecheck && yarn workspace @onchain-intel/web typecheck",
+    "test": "yarn workspace @onchain-intel/shared test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

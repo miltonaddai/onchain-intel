@@ -1,0 +1,22 @@
+{
+  "name": "@onchain-intel/web",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@onchain-intel/shared": "0.1.0",
+    "three": "^0.187.0",
+    "3d-force-graph": "^1.76.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0",
+    "@types/three": "^0.180.0"
+  }
+}
