@@ -6,14 +6,19 @@ All addresses are random `sim…` strings. Nothing touches a real chain or the i
 
 ## Layout (Yarn workspaces monorepo, TypeScript)
 - `apps/server`: **backend**. Generates simulated blocks, runs the detector, and streams blocks, alerts, and scores over Server-Sent Events (`http://localhost:3005/api/stream`).
-- `apps/web`: **frontend**. 3D force graph (`3d-force-graph` + Three.js), alert feed, stats, and speed controls.
+- `apps/web`: **frontend**. A React 18 app (Vite + `@vitejs/plugin-react`):
+  - `src/components/ForceGraphView.tsx`: wraps the Three.js-based `3d-force-graph` renderer in a React component
+  - `AlertsFeed`, `StatsBar`, `Controls`, `Legend` and `InfoPanel` components for the HUD
+  - `src/hooks/useChainStream.ts` (Server-Sent Events connection) and `src/hooks/useControls.ts` (speed / pause / reseed)
+  - `src/graph/model.ts`: plain-TypeScript graph state (nodes, links, flagging, pruning)
+  - component and model tests with Vitest, Testing Library and jsdom
 - `packages/shared`: typed code shared by both apps: seeded chain generator (`chain.ts`) and bundler detector (`detector.ts`), with Vitest tests.
 
 ## Requirements
 - Node.js 18 or newer
 - Yarn 1 (classic). If `yarn` isn't installed, run `npm install -g yarn` or `corepack enable`.
 
-Everything is TypeScript with a strict shared `tsconfig.base.json`. The backend runs through `tsx` (`tsx watch` in dev), the frontend uses Vite, and tests use Vitest.
+Everything is TypeScript with a strict shared `tsconfig.base.json`. The backend runs through `tsx` (`tsx watch` in dev), the frontend is React on Vite, and tests use Vitest.
 
 ## Run (Windows / macOS / Linux)
 ```
@@ -24,7 +29,7 @@ yarn dev
 This starts the backend and frontend together. Open the URL Vite prints (usually http://localhost:5173).
 
 - `yarn typecheck`: strict TypeScript check of all three workspaces (`tsc --noEmit`)
-- `yarn test`: determinism, recall of at least 95% across 10 seeds × 1,000 blocks, false positives under 5%, and a check that exchanges are never flagged
+- `yarn test`: shared tests (determinism, recall of at least 95% across 10 seeds × 1,000 blocks, false positives under 5%, exchanges never flagged), then web tests (React components for the alert feed, controls and stats, plus the graph model)
 - `yarn build`: production build
 
 ## Controls

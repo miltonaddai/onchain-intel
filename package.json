@@ -13,7 +13,7 @@
     "start": "yarn workspace @onchain-intel/server start",
     "build": "yarn workspace @onchain-intel/web build",
     "typecheck": "yarn workspace @onchain-intel/shared typecheck && yarn workspace @onchain-intel/server typecheck && yarn workspace @onchain-intel/web typecheck",
-    "test": "yarn workspace @onchain-intel/shared test"
+    "test": "yarn workspace @onchain-intel/shared test && yarn workspace @onchain-intel/web test"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

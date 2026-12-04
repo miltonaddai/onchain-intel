@@ -1,8 +1,10 @@
 import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
 const proxy = { '/api': 'http://localhost:3005' };
 export default defineConfig({
-  resolve: { dedupe: ['three'] },
+  plugins: [react()],
+  resolve: { dedupe: ['three', 'react', 'react-dom'] },
   server: { proxy },
   preview: { proxy },
 });
